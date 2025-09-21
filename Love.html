@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy Birthday</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      background: #ffe6f2;
+      overflow: hidden;
+      text-align: center;
+    }
+    .container {
+      padding: 20px;
+    }
+    h1 {
+      font-size: 50px;
+      color: #ff4da6;
+      margin-top: 20px;
+    }
+    .date {
+      font-size: 20px;
+      background: #ffb3d9;
+      display: inline-block;
+      padding: 8px 20px;
+      border-radius: 25px;
+      margin-top: 10px;
+    }
+    .name {
+      font-size: 22px;
+      margin-top: 10px;
+      background: #ff99cc;
+      display: inline-block;
+      padding: 5px 15px;
+      border-radius: 15px;
+    }
+    .button {
+      margin-top: 20px;
+      background: #ff66b2;
+      border: none;
+      color: white;
+      padding: 12px 30px;
+      font-size: 18px;
+      border-radius: 25px;
+      cursor: pointer;
+      display: none;
+    }
+    .confession {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: black;
+      color: white;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      flex-direction: column;
+      transition: background 2s;
+    }
+    .choices {
+      margin-top: 20px;
+    }
+    .choices button {
+      margin: 10px;
+      padding: 10px 25px;
+      font-size: 20px;
+      border: none;
+      border-radius: 20px;
+      cursor: pointer;
+    }
+    .yes { background: #ff4da6; color: white; }
+    .no { background: gray; color: white; }
+    .forever {
+      font-size: 36px;
+      color: #ff0040;
+      margin-top: 20px;
+    }
+    @keyframes fall {
+      0% { transform: translateY(-100px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(100vh) rotate(360deg); opacity: 0.7; }
+    }
+    .heart {
+      position: fixed;
+      top: -50px;
+      font-size: 30px;
+      animation: fall 4s linear infinite;
+    }
+    /* Confetti */
+    .confetti {
+      position: fixed;
+      top: -10px;
+      width: 10px;
+      height: 10px;
+      background: red;
+      opacity: 0.7;
+      animation: fall 5s linear infinite;
+    }
+    /* Balloons */
+    @keyframes float {
+      0% { transform: translateY(100vh); opacity: 1; }
+      100% { transform: translateY(-100vh); opacity: 0; }
+    }
+    .balloon {
+      position: fixed;
+      bottom: -100px;
+      width: 50px;
+      height: 70px;
+      border-radius: 50% 50% 50% 50%;
+      background: pink;
+      animation: float 10s linear infinite;
+    }
+    .birthday-wish {
+      font-size: 40px;
+      margin-top: 100px;
+      color: #ff3399;
+    }
+    /* Extra Screens */
+    .extraScreen {
+      position: fixed;
+      top:0; left:0;
+      width:100%; height:100%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:32px;
+      color:white;
+      z-index:999;
+    }
+    .blueScreen { background:#3399ff; }
+    .blankScreen { background:black; }
+  </style>
+</head>
+<body>
+  <div class="container" id="mainContainer">
+    <h1>🎂 Happy Birthday 🎉</h1>
+    <div class="birthday-wish">Dear Anu, Happy Birthday 💕</div>
+    <div class="date">4 Nov 2025</div>
+    <div class="name">Dear Anu</div>
+    <button class="button" id="msgBtn" onclick="startConfession()">A Message for You 💌</button>
+  </div>
+
+  <!-- Confession Box -->
+  <div class="confession" id="confessionBox">
+    <div id="confessText"></div>
+    <div class="choices" id="choices" style="display:none;">
+      <button class="yes" onclick="yesClicked()">Yes 💖</button>
+      <button class="no" id="noBtn" onclick="noClicked()">No 😢</button>
+    </div>
+  </div>
+
+  <!-- Extra Screens -->
+  <div class="extraScreen blueScreen" id="blueScreen" style="display:none;">
+    I hope u are watching this alone 👀
+  </div>
+  <div class="extraScreen blankScreen" id="blankScreen" style="display:none;">
+    Someone wants to talk…
+  </div>
+
+  <script>
+    const messages = [
+      "Dear ANU 💕",
+      "I just wanted to confess you something 😳",
+      "I have a crush on you for 8 months 🥰",
+      "I really really like you 💖",
+      "Can I be yours? ❤️"
+    ];
+    let index = 0;
+
+    // Confetti + Balloons START animation
+    function startAnimation() {
+      for (let i = 0; i < 100; i++) {
+        const conf = document.createElement("div");
+        conf.className = "confetti";
+        conf.style.left = Math.random() * window.innerWidth + "px";
+        conf.style.background = ["red","blue","yellow","green","pink","purple"][Math.floor(Math.random()*6)];
+        conf.style.animationDuration = (2 + Math.random()*3) + "s";
+        conf.style.width = conf.style.height = (5 + Math.random()*10) + "px";
+        document.body.appendChild(conf);
+      }
+      for (let i = 0; i < 10; i++) {
+        const balloon = document.createElement("div");
+        balloon.className = "balloon";
+        balloon.style.left = Math.random() * window.innerWidth + "px";
+        balloon.style.background = ["pink","red","blue","purple","orange"][Math.floor(Math.random()*5)];
+        balloon.style.animationDuration = (6 + Math.random()*5) + "s";
+        document.body.appendChild(balloon);
+      }
+      // End animation after 6 seconds
+      setTimeout(() => {
+        document.querySelectorAll('.confetti, .balloon').forEach(e => e.remove());
+        document.getElementById("msgBtn").style.display = "inline-block";
+      }, 6000);
+    }
+
+    startAnimation();
+
+    function startConfession() {
+      document.querySelector('.container').style.display = 'none';
+      const blueScreen = document.getElementById("blueScreen");
+      blueScreen.style.display = "flex";
+      setTimeout(() => {
+        blueScreen.style.display = "none";
+        const box = document.getElementById('confessionBox');
+        box.style.display = 'flex';
+        showNextMessage();
+      }, 3000);
+    }
+
+    function showNextMessage() {
+      const box = document.getElementById('confessionBox');
+      if (index < messages.length) {
+        if (index === messages.length - 1) {
+          box.style.background = "#ffcce0";
+          box.style.color = "#000";
+        }
+        document.getElementById('confessText').innerText = messages[index];
+        index++;
+        setTimeout(showNextMessage, 2000);
+      } else {
+        document.getElementById('choices').style.display = 'block';
+      }
+    }
+
+    function yesClicked() {
+      const text = document.getElementById('confessText');
+      const box = document.getElementById('confessionBox');
+      text.innerText = "I can’t believe you said Yes! 😍 I love you ❤️";
+      document.getElementById('choices').style.display = 'none';
+
+      for (let i = 0; i < 30; i++) {
+        const heart = document.createElement('div');
+        heart.className = 'heart';
+        heart.innerText = "❤️";
+        heart.style.left = Math.random() * window.innerWidth + 'px';
+        heart.style.animationDuration = (2 + Math.random()*3) + 's';
+        heart.style.fontSize = (20 + Math.random()*20) + 'px';
+        document.body.appendChild(heart);
+      }
+
+      setTimeout(() => {
+        box.style.background = "#ffcce0";
+        text.innerHTML = '<div class="forever">FOREVER YOURS ❤️</div>';
+        // After 10 sec -> show blank screen
+        setTimeout(() => {
+          box.style.display = "none";
+          document.getElementById("blankScreen").style.display = "flex";
+        }, 10000);
+      }, 3000);
+    }
+
+    function noClicked() {
+      const noBtn = document.getElementById('noBtn');
+      const yesBtn = document.querySelector('.yes');
+      let noSize = parseFloat(window.getComputedStyle(noBtn).fontSize);
+      let yesSize = parseFloat(window.getComputedStyle(yesBtn).fontSize);
+      if (noSize > 5) noBtn.style.fontSize = (noSize - 2) + 'px';
+      yesBtn.style.fontSize = (yesSize + 4) + 'px';
+    }
+  </script>
+</body>
+</html>
